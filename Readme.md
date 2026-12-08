@@ -1,47 +1,182 @@
-# Machine Learning & Deep Learning Engineering Reference Guide
+# Machine Learning, Deep Learning & Production AI Engineering Reference Guide
 
-A master laboratory handbook, theoretical reference, and beginner-friendly guide for modern Machine Learning and Deep Learning using **Scikit-Learn**, **MLxtend**, **XGBoost**, **CatBoost**, **PyTorch**, and **TensorFlow / Keras**.
+A master laboratory handbook, theoretical reference, MCQ preparation guide, and end-to-end deployment suite for Machine Learning, Deep Learning, **Intel® OpenVINO™** inference optimization, and **Flask** production serving using **Scikit-Learn**, **MLxtend**, **XGBoost**, **CatBoost**, **PyTorch**, **TensorFlow / Keras**, **OpenVINO / NNCF**, and **Flask / Waitress**.
 
-This repository contains five standardized, self-contained educational notebooks engineered around an **8-Step Pedagogical Workflow**. Every algorithm is isolated with complete code implementations, explanatory documentation, plain-English ("Lemon / Layman's Language") analogies, diagnostic metrics, hardware acceleration (GPU/MPS/CPU), and publication-ready visualizations.
+Aligned with the official C-DAC teaching curriculum ([`ACC_HPC_ML_DL_OpenVino_Syllabus.pdf`](./ACC_HPC_ML_DL_OpenVino_Syllabus.pdf)), this repository includes:
+- **6 Core Practical Implementation Notebooks** following a uniform **8-Step Pedagogical Workflow** (plus framework fundamentals and tabular neural network starters in PyTorch & TensorFlow).
+- **2 Comprehensive 12-Module Learning & MCQ Preparation Notebooks** for **Intel OpenVINO™** and **Flask ML/DL Deployment**, each featuring `LEARN → UNDERSTAND → IMPLEMENT → ASSESS & REVISE` sections, interactive `ipywidgets` quizzes (`QuizEngine`), Top-15 exam trap cheat sheets, and a 30-question Final Mock Examination.
+- **Production Flask Inference Service ([`app.py`](./app.py))** with an Application Factory, SHA-256 artifact verification, embedded HTML interactive console (`/ui`), REST/async job endpoints across 5 Blueprints (18 routes), live PSI/KS drift checks, Prometheus `/metrics`, and Waitress/Gunicorn WSGI entrypoints.
+- **Modular 34-Model Training & Bundle Pipeline ([`model_training/`](./model_training/))** providing standalone scripts across 5 categories (`supervised`, `unsupervised`, `ensemble`, `pytorch_dl`, `tensorflow_dl`) that export native checkpoints, ONNX, OpenVINO IR (`.xml`/`.bin`), `metadata.json`, `examples.json`, `catalog.json`, and portable `_bundle.zip` archives served directly by `app.py`.
+- **Lecture Notes, Slide Decks & Historical Archives** inside [`Notes/`](./Notes/), [`OldPPTs/`](./OldPPTs/), and [`ACC-HPC2025/`](./ACC-HPC2025/).
 
 ---
 
 ## 📑 Table of Contents
-1. [Core Notebooks Overview](#-core-notebooks-overview)
-2. [The 8-Step Pedagogical Template](#-the-8-step-pedagogical-template)
+1. [Repository Architecture & Syllabus Alignment](#-repository-architecture--syllabus-alignment)
+2. [Core Notebooks Overview](#-core-notebooks-overview)
+   - [6 Core Implementation & Laboratory Notebooks](#1-core-implementation--laboratory-notebooks-6-notebooks)
+   - [2 Comprehensive Learning & MCQ Preparation Notebooks](#2-12-module-learning--mcq-preparation-notebooks-2-notebooks)
+3. [Lecture Notes, Slides & Archive Materials](#-lecture-notes-slides--archive-materials)
+4. [Production Serving & Modular Model Pipeline (`app.py` & `model_training/`)](#-production-serving--modular-model-pipeline-apppy--model_training)
+   - [Flask Inference Service Routes (`app.py`)](#1-flask-inference-service-routes-apppy--18-routes)
+   - [Modular 34-Algorithm Training & Export Registry (`model_training/`)](#2-modular-34-algorithm-training--export-registry-model_training)
+5. [The 8-Step Pedagogical Template](#-the-8-step-pedagogical-template)
    - [🍋 The 8-Step Recipe in Plain English (The Master Chef Analogy)](#-the-8-step-recipe-in-plain-english-the-master-chef-analogy)
-3. [Algorithmic Concepts, Logics & Formulations](#-algorithmic-concepts-logics--formulations)
+6. [Algorithmic Concepts, Logics & Formulations](#-algorithmic-concepts-logics--formulations)
    - [Part I: Supervised Learning](#part-i-supervised-learning)
    - [Part II: Unsupervised Learning](#part-ii-unsupervised-learning)
    - [Part III: Ensemble Learning](#part-iii-ensemble-learning)
    - [Part IV: Deep Learning & Neural Networks](#part-iv-deep-learning--neural-networks)
    - [Part V: High-Performance Inference & Edge Deployment (OpenVINO)](#part-v-high-performance-inference--edge-deployment-openvino)
-4. [Exhaustive API, Function & Module Reference](#-exhaustive-api-function--module-reference)
-5. [Evaluation Metrics & Interpretation Guide](#-evaluation-metrics--interpretation-guide)
+   - [Part VI: Production ML & DL Model Serving (Flask, WSGI & Observability)](#part-vi-production-ml--dl-model-serving-flask-wsgi--observability)
+7. [Exhaustive API, Function & Module Reference](#-exhaustive-api-function--module-reference)
+8. [Evaluation Metrics & Interpretation Guide](#-evaluation-metrics--interpretation-guide)
    - [🍋 Precision vs. Recall: The Boy Who Cried Wolf Analogy](#-precision-vs-recall-the-boy-who-cried-wolf-analogy)
-6. [Curated Online Resources & Interactive Visualizers](#-curated-online-resources--interactive-visualizers)
-7. [Environment Setup & Execution](#-environment-setup--execution)
+9. [Curated Online Resources & Interactive Visualizers](#-curated-online-resources--interactive-visualizers)
+10. [Environment Setup & Execution](#-environment-setup--execution)
+
+---
+
+## 🗂️ Repository Architecture & Syllabus Alignment
+
+```text
+ACC-HPC2026-AIML/
+├── Readme.md                                                    # Master engineering & reference handbook
+├── requirements.txt                                             # Core scientific, ML, DL, and OpenVINO dependencies
+├── .gitignore                                                   # Ignores .venv, data/, exported_models/, catboost_info*, __pycache__
+├── ACC_HPC_ML_DL_OpenVino_Syllabus.pdf                          # Official C-DAC ACC-HPC July 2026 Syllabus (Sessions 1–12)
+│
+├── Supervised.ipynb                                             # Supervised ML notebook (Regression, Logistic, Trees, Naïve Bayes)
+├── Unsupervised.ipynb                                           # Unsupervised ML notebook (Clustering, Apriori, SVD/t-SNE, PCA)
+├── Ensemble.ipynb                                               # Ensemble ML notebook (Bagging, AdaBoost, Stacking, RF, GBDT, CatBoost, XGBoost)
+├── NeuralNetworks_PyTorch.ipynb                                 # PyTorch basics, Tabular NN, MLP, CNN, RNN, BiLSTM
+├── NeuralNetworks_TensorFlow.ipynb                              # TF/Keras basics, Tabular NN, GradientTape, MLP, CNN, RNN, BiLSTM
+├── OpenVINO_Inference_Deployment.ipynb                          # End-to-end CIFAR-10 CNN OpenVINO IR, NNCF INT8 & AsyncInferQueue lab
+├── OpenVINO_Learning_and_MCQ_Preparation.ipynb                  # 12-module OpenVINO curriculum + interactive QuizEngine + 30-Q mock exam
+├── Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb    # 12-module Flask deployment curriculum + QuizEngine + 30-Q mock exam
+│
+├── app.py                                                       # Production Flask ML/DL inference server (18 routes, /ui console, Waitress/Gunicorn)
+├── model_training/                                              # Standardized 34-algorithm training, conversion & verification suite
+│   ├── __init__.py                                              # Cache-safe runtime init & exported adapter/bundle helpers
+│   ├── datasets.py                                              # Shared offline dataset loaders (tabular, SMS, basket, MNIST, sentiment)
+│   ├── model_template.py                                        # export_model_bundle(), load_model_bundle(), SHA-256, zip share & adapters
+│   ├── train_all.py                                             # Batch trainer generating exported_models/ & catalog.json
+│   ├── test_exported_models.py                                  # Verification harness for all 34 bundles, zips, OpenVINO/ONNX & Flask API
+│   ├── supervised/                                              # 9 scripts (Linear/Poly, Logistic, Decision Trees, Naïve Bayes)
+│   ├── unsupervised/                                            # 7 scripts (K-Means, Agglomerative, DBSCAN, Apriori, PCA, SVD, t-SNE)
+│   ├── ensemble/                                                # 8 scripts (Bagging, AdaBoost, Stacking, RF, GBDT, XGBoost, CatBoost)
+│   ├── pytorch_dl/                                              # 6 scripts (Tabular MLP, MNIST Perceptron/Deep MLP/CNN, Sentiment RNN/BiLSTM)
+│   └── tensorflow_dl/                                           # 4 scripts (Keras Tabular MLP, MNIST MLP/CNN, Sentiment LSTM)
+│
+├── Notes/                                                       # Printable PDF student notes & lecture slide decks (9 PDFs)
+├── OldPPTs/                                                     # Archived Day 1–4 presentation PDFs
+├── ACC-HPC2025/                                                 # Prior cohort Day 1–5 notebooks, CSV datasets & lab READMEs
+├── data/                                                        # (Git-ignored) Local offline dataset cache (MNIST, CIFAR-10)
+└── exported_models/                                             # (Git-ignored) Generated 34-model bundles, catalog.json & bundles/*.zip
+```
+
+### Syllabus Coverage (`ACC_HPC_ML_DL_OpenVino_Syllabus.pdf`)
+The official syllabus outlines **24 classroom hours + 24 lab hours** (evaluation weightage: **CCEE 40%**, **Lab 40%**, **Internal 20%**):
+
+| Syllabus Sessions | Core Curriculum Topics | Primary Notebooks, Notes & Code |
+|:---|:---|:---|
+| **Sessions 1 & 2** | Intro to ML (Scikit-Learn), ML Applications, Evaluation, Types of ML, ML Steps, Feature Engineering, Data Preprocessing | [`Supervised.ipynb`](./Supervised.ipynb), [`Notes/SupervisedLearning.pdf`](./Notes/SupervisedLearning.pdf), [`Notes/SupervisedSlides.pdf`](./Notes/SupervisedSlides.pdf) |
+| **Sessions 3 & 4** | Supervised Learning: Classification & Regression, Linear Regression, Logistic Regression, Decision Tree, Naïve Bayes | [`Supervised.ipynb`](./Supervised.ipynb), [`model_training/supervised/`](./model_training/supervised/) |
+| **Sessions 5 & 6** | Unsupervised Learning: Clustering, K-Means, Association Rules, Dimensionality Reduction, PCA | [`Unsupervised.ipynb`](./Unsupervised.ipynb), [`Notes/UnsupervisedLearning.pdf`](./Notes/UnsupervisedLearning.pdf), [`Notes/UnsupervisedSlides.pdf`](./Notes/UnsupervisedSlides.pdf), [`model_training/unsupervised/`](./model_training/unsupervised/) |
+| **Session 7** | Ensemble Learning: Bagging, Boosting, Stacking, Random Forest, Gradient Boosting, CatBoost, XGBoost | [`Ensemble.ipynb`](./Ensemble.ipynb), [`Notes/EnsembleLearning.pdf`](./Notes/EnsembleLearning.pdf), [`Notes/EnsembleSlides.pdf`](./Notes/EnsembleSlides.pdf), [`model_training/ensemble/`](./model_training/ensemble/) |
+| **Sessions 8 & 9** | Deep Learning: Basics of Neural Networks, CNN, RNN, LSTM, Practical Applications | [`NeuralNetworks_PyTorch.ipynb`](./NeuralNetworks_PyTorch.ipynb), [`NeuralNetworks_TensorFlow.ipynb`](./NeuralNetworks_TensorFlow.ipynb), [`Notes/DeepLearning.pdf`](./Notes/DeepLearning.pdf), [`model_training/pytorch_dl/`](./model_training/pytorch_dl/), [`model_training/tensorflow_dl/`](./model_training/tensorflow_dl/) |
+| **Session 10** | OpenVINO: High-Performance Deep Learning Inference & Edge Deployment | [`OpenVINO_Inference_Deployment.ipynb`](./OpenVINO_Inference_Deployment.ipynb), [`OpenVINO_Learning_and_MCQ_Preparation.ipynb`](./OpenVINO_Learning_and_MCQ_Preparation.ipynb), [`Notes/OpenVINOInference.pdf`](./Notes/OpenVINOInference.pdf) |
+| **Session 11** | Deployment of ML/DL Models using Flask (Export, App Setup, Model Loading, REST APIs, I/O Validation, Testing, WSGI/Docker, Scaling, Monitoring) | [`Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb`](./Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb), [`app.py`](./app.py), [`Notes/FlaskDeployment.pdf`](./Notes/FlaskDeployment.pdf) |
+| **Session 12** | ML/DL Framework Synthesis (TensorFlow, Scikit-Learn, Keras) | [`NeuralNetworks_TensorFlow.ipynb`](./NeuralNetworks_TensorFlow.ipynb), [`Supervised.ipynb`](./Supervised.ipynb), [`model_training/`](./model_training/) |
 
 ---
 
 ## 📂 Core Notebooks Overview
 
-All practical implementations reside in six master notebooks at the root of this repository:
+All practical implementations, interactive self-study labs, and exam preparation modules reside in **8 master notebooks** at the root of this repository:
+
+### 1. Core Implementation & Laboratory Notebooks (6 Notebooks)
 
 | Notebook | Focus Area | Paradigms & Algorithms Covered | Primary Datasets |
 |:---|:---|:---|:---|
-| **[`Supervised.ipynb`](./Supervised.ipynb)** | Supervised Learning | Simple Linear Regression, Multiple Linear Regression, Polynomial Regression, Binary & Multiclass Logistic Regression, Decision Trees (Gini & Entropy), Naïve Bayes (Gaussian on Wine, Multinomial on SMS Word Counts, Bernoulli on Binary Word Presence) | Synthetic Regression, Diabetes, Breast Cancer Wisconsin, Iris, Wine, SMS Spam Collection |
-| **[`Unsupervised.ipynb`](./Unsupervised.ipynb)** | Unsupervised Learning | Hierarchical (Agglomerative) Clustering, DBSCAN, K-Means Clustering, Association Rule Mining (Apriori), Dimensionality Reduction (TruncatedSVD vs. t-SNE), Principal Component Analysis (PCA) | Iris, Synthetic Blobs, Retail Transactions, Handwritten Digits, Breast Cancer |
-| **[`Ensemble.ipynb`](./Ensemble.ipynb)** | Ensemble Learning | Bagging, Boosting (AdaBoost), Stacking (Heterogeneous Blending), Random Forest, Gradient Boosted Trees (GBDT), CatBoost (Numerical Benchmark & Native Categorical Handling with 3-Strategy Comparison), XGBoost, Benchmark Leaderboard | Breast Cancer Wisconsin, Customer Churn |
-| **[`NeuralNetworks_PyTorch.ipynb`](./NeuralNetworks_PyTorch.ipynb)** | Deep Learning (PyTorch) | Single-Layer Perceptron, Deep MLP, CNN, Vanilla RNN, Bidirectional LSTM, End-to-End CIFAR-10 Pipeline (GPU Acceleration & `best_cifar_model.pt` Checkpointing) | MNIST Digits, Sentiment Sequences, CIFAR-10 |
-| **[`NeuralNetworks_TensorFlow.ipynb`](./NeuralNetworks_TensorFlow.ipynb)** | Deep Learning (TensorFlow/Keras) | Single-Layer Perceptron, Deep MLP, Custom Training Loop (`tf.GradientTape` Automatic Differentiation), CNN, Vanilla RNN, Bidirectional LSTM, End-to-End CIFAR-10 Pipeline | MNIST Digits, Sentiment Sequences, CIFAR-10 |
-| **[`OpenVINO_Inference_Deployment.ipynb`](./OpenVINO_Inference_Deployment.ipynb)** | High-Performance Inference & Deployment (OpenVINO) | OpenVINO IR (`.xml`/`.bin`), In-Graph PrePostProcessor, Layer Fusion, NNCF INT8 Quantization (Real CIFAR-10 Calibration Data), FP32 vs INT8 Accuracy Retention Scorecard, Multi-Queue AsyncInferQueue Concurrency, Pure vs End-to-End Benchmarking | CIFAR-10 Trained PyTorch CNN |
+| **[`Supervised.ipynb`](./Supervised.ipynb)** | Supervised Learning | Simple Linear Regression, Multiple Linear Regression, Polynomial Regression, Binary & Multiclass Logistic Regression, Decision Trees (Gini & Entropy), Naïve Bayes (`GaussianNB`, `MultinomialNB`, `BernoulliNB`), Comparative Summary | Diabetes, Breast Cancer Wisconsin, Iris, Wine, SMS Spam & Ham Corpus |
+| **[`Unsupervised.ipynb`](./Unsupervised.ipynb)** | Unsupervised Learning | Hierarchical (Agglomerative) Clustering, DBSCAN, K-Means Clustering (Elbow & Silhouette), Association Rule Mining (Apriori), Dimensionality Reduction (`TruncatedSVD` vs. `t-SNE`), Principal Component Analysis (PCA) | Iris, Synthetic Crescent Moons (`make_moons`), Retail Market Basket, Handwritten Digits (`8x8`), Breast Cancer Wisconsin |
+| **[`Ensemble.ipynb`](./Ensemble.ipynb)** | Ensemble Learning | Bagging (with OOB convergence), Boosting (AdaBoost), Stacking (Heterogeneous Blending), Random Forest, Gradient Boosted Trees (GBDT), CatBoost (Numerical Benchmark & Native Categorical Handling), XGBoost, Unified Benchmark Leaderboard | Breast Cancer Wisconsin, Synthetic Mixed-Type Customer Churn |
+| **[`NeuralNetworks_PyTorch.ipynb`](./NeuralNetworks_PyTorch.ipynb)** | Deep Learning (PyTorch) | **Section 0:** PyTorch Basics (`torch.Tensor`, Indexing/Broadcasting, Linalg, `autograd`, `Dataset`/`DataLoader`, `nn.Module` & Cheat Sheet); **Section 1:** First Tabular NN Classifier; **Sections 2–7:** Perceptron, Deep MLP (ReLU + Dropout), CNN, Vanilla RNN, Bidirectional LSTM, Architecture Comparison & Research Papers | Breast Cancer Wisconsin, MNIST Digits, Sentiment Sequences |
+| **[`NeuralNetworks_TensorFlow.ipynb`](./NeuralNetworks_TensorFlow.ipynb)** | Deep Learning (TensorFlow/Keras) | **Section 0:** TF/Keras Basics (`tf.Tensor`/`tf.Variable`, Ops, `tf.GradientTape` & `@tf.function`, `tf.data.Dataset`, Sequential/Functional/Subclassing & Cheat Sheet); **Section 1:** First Tabular NN Classifier; **Sections 2–8:** Perceptron, Deep MLP, Custom **`tf.GradientTape`** Training Loop, CNN, RNN, Bidirectional LSTM, Deployment Best Practices | Breast Cancer Wisconsin, MNIST Digits, Sentiment Sequences |
+| **[`OpenVINO_Inference_Deployment.ipynb`](./OpenVINO_Inference_Deployment.ipynb)** | High-Performance Inference & Deployment (OpenVINO) | OpenVINO IR (`.xml`/`.bin`), In-Graph `PrePostProcessor` (`NHWC` `uint8` fusion), Layer Fusion, NNCF INT8 Quantization (Real CIFAR-10 Calibration Split), FP32 vs. INT8 Accuracy Retention Scorecard, `AsyncInferQueue` Concurrency, Pure vs. End-to-End HPC Benchmarking, Dynamic Batching, `AUTO` Multi-Device Execution & Student Challenges | CIFAR-10 PyTorch CNN (`best_cifar_model.pt`) |
+
+### 2. 12-Module Learning & MCQ Preparation Notebooks (2 Notebooks)
+
+Both self-contained study notebooks follow an identical **4-phase per-module structure** (**1. LEARN → 2. UNDERSTAND → 3. IMPLEMENT → 4. ASSESS & REVISE**), include an interactive `ipywidgets` **`QuizEngine`** with module-by-module progress tracking, a **Master Revision Cheat Sheet & Top 15 Exam Traps**, and a **30-Question Final Mock Examination** with diagnostic score charts:
+
+| Notebook | Focus Area | 12-Module Curriculum Highlights | Built-In Reference Assets |
+|:---|:---|:---|:---|
+| **[`OpenVINO_Learning_and_MCQ_Preparation.ipynb`](./OpenVINO_Learning_and_MCQ_Preparation.ipynb)** | Intel® OpenVINO™ Mastery & Exam Prep | **M1:** Training vs. Inference • **M2:** `ov.Core()` & Device Discovery • **M3:** Ingestion & IR (`.xml`/`.bin`, ONNX) • **M4:** Graph Optimizations & `Conv+BN+ReLU` Fusion • **M5:** `PartialShape` Dynamic Shapes & `NCHW`/`NHWC` Layouts • **M6:** `PrePostProcessor` • **M7:** Sync `InferRequest` & `AsyncInferQueue` • **M8:** `LATENCY`/`THROUGHPUT` Hints, Streams & Caching • **M9:** `AUTO`, `MULTI`, `HETERO` • **M10:** `nncf.quantize()` (`PERFORMANCE` vs. `MIXED`, INT8) • **M11:** Benchmarking, `benchmark_app` & Roofline • **M12:** `EdgeInferenceService`, SLA Gates & Fallback | Offline `./data/MNIST` + fast-trained `MNISTEdgeCNN` reference weights + interactive `QuizEngine` |
+| **[`Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb`](./Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb)** | Flask ML/DL Production Serving & Exam Prep | **M1:** Serialization (`Pipeline`, `joblib`, `torch.jit.script`, ONNX, `metadata.json`, RCE safety) • **M2:** Application Factory (`create_app`), `Blueprint`, `Config` & `g` • **M3:** Startup Singleton, Warmup & `torch.inference_mode()` • **M4:** REST Endpoints, `/healthz` vs. `/readyz`, HTTP `4xx`/`5xx` • **M5:** Tabular JSON Validation, `NaN`/bool Traps & NumPy Casting • **M6:** `multipart/form-data`, Decompression Bomb Guards & `send_file` PNG • **M7:** Dev Server Traps & `app.test_client()` • **M8:** Gunicorn (`--workers`, `--preload`) & Waitress • **M9:** Docker & Nginx Reverse Proxy • **M10:** GIL, `202 Accepted` Async Queues, Batching & Load Balancing • **M11:** `X-Request-ID`, Structured Logs & `/metrics` • **M12:** Drift (`PSI`, KS-test), Canary/Blue-Green Rollouts | Offline Breast Cancer `Pipeline` + `MNISTFlaskCNN` TorchScript reference artifacts + interactive `QuizEngine` |
+
+---
+
+## 📚 Lecture Notes, Slides & Archive Materials
+
+| Folder / File | Contents | Resources Included |
+|:---|:---|:---|
+| **[`ACC_HPC_ML_DL_OpenVino_Syllabus.pdf`](./ACC_HPC_ML_DL_OpenVino_Syllabus.pdf)** | Official C-DAC Curriculum | Course objectives, prerequisites, reference textbooks, evaluation weightage (CCEE 40% / Lab 40% / Internal 20%), and Sessions 1–12 outline |
+| **[`Notes/`](./Notes/)** | Printable Student Study Guides & Slide Decks (9 PDFs) | [`SupervisedLearning.pdf`](./Notes/SupervisedLearning.pdf), [`SupervisedSlides.pdf`](./Notes/SupervisedSlides.pdf), [`UnsupervisedLearning.pdf`](./Notes/UnsupervisedLearning.pdf), [`UnsupervisedSlides.pdf`](./Notes/UnsupervisedSlides.pdf), [`EnsembleLearning.pdf`](./Notes/EnsembleLearning.pdf), [`EnsembleSlides.pdf`](./Notes/EnsembleSlides.pdf), [`DeepLearning.pdf`](./Notes/DeepLearning.pdf), [`OpenVINOInference.pdf`](./Notes/OpenVINOInference.pdf), [`FlaskDeployment.pdf`](./Notes/FlaskDeployment.pdf) |
+| **[`OldPPTs/`](./OldPPTs/)** | Legacy Presentation Decks (4 PDFs) | [`Day 1.pdf`](./OldPPTs/Day%201.pdf), [`Day 2.pdf`](./OldPPTs/Day%202.pdf), [`Day3.pdf`](./OldPPTs/Day3.pdf), [`Day4.pdf`](./OldPPTs/Day4.pdf) |
+| **[`ACC-HPC2025/`](./ACC-HPC2025/)** | Previous Cohort Labs & Datasets | Day 1–5 materials: [`Day1.ipynb`](./ACC-HPC2025/Day1/Day1.ipynb), [`Day2.ipynb`](./ACC-HPC2025/Day2/Day2.ipynb) (`D3data1.csv`, `D3data2.csv`), [`Day3.ipynb`](./ACC-HPC2025/Day3/Day3.ipynb) (`titanic.csv`), [`Day4 (1).ipynb`](./ACC-HPC2025/Day4/Day4%20%281%29.ipynb) (`Live.csv`), and [`Day5/Readme.md`](./ACC-HPC2025/Day5/Readme.md) |
+
+---
+
+## 🏭 Production Serving & Modular Model Pipeline (`app.py` & `model_training/`)
+
+The repository connects training experiments directly to a unified, checksum-verified serving layer:
+
+```mermaid
+flowchart LR
+    T["model_training/ (34 Algorithm Scripts)"] --> E["export_model_bundle() (model_template.py)"]
+    E --> B["exported_models/{model_id}/ (Native + ONNX + OpenVINO IR + metadata.json + examples.json + SHA-256)"]
+    E --> Z["exported_models/bundles/{model_id}_bundle.zip"]
+    E --> C["exported_models/catalog.json"]
+    B --> S["SharedBundleManager (/v1/models/* in app.py)"]
+    R["app.py ModelRegistry (BreastCancer Pipeline + TorchScript MNISTFlaskCNN)"] --> W["Waitress / Gunicorn WSGI + /ui Console"]
+    S --> W
+```
+
+### 1. Flask Inference Service Routes (`app.py` — 18 Routes)
+
+[`app.py`](./app.py) implements the full 12-module Flask architecture using an Application Factory (`create_app`), typed configs (`BaseConfig`, `TestingConfig`, `DevelopmentConfig`, `ProductionConfig`), thread-safe `ModelRegistry` with dummy warmup passes, an ordered LRU prediction cache, a background `ThreadPoolExecutor`, and `SharedBundleManager` across **5 Blueprints**:
+
+| Blueprint | Method & Route | Function & Key Engineering Features |
+|:---|:---|:---|
+| **`ops`** | `GET /`, `GET /ui` | Content-negotiated JSON endpoint catalog (`Accept: application/json`) or embedded **HTML Developer Console** with live `Try GET` probes, Breast Cancer tabular JSON presets, interactive digit drawing canvas, and **Shared Model Catalog Tester** |
+| **`ops`** | `GET /healthz`, `GET /readyz` | Fast liveness check (`/healthz`) vs. model readiness check (`/readyz`, returns `503 ServiceUnavailable` when `ModelRegistry.ready` is false) |
+| **`ops`** | `GET /v1/model/info`, `GET /metrics` | Loaded model schemas/metrics/SHA-256 digests + Prometheus text exposition (`http_requests_total`, `inference_latency_ms_bucket` histogram) |
+| **`tabular`** | `GET /v1/tabular/schema`, `POST /v1/tabular/predict` | Single-row Breast Cancer Wisconsin prediction with strict key-order invariance, LRU caching, boolean/`NaN`/`Inf` rejection (`422`), `415`/`400` content guards |
+| **`tabular`** | `POST /v1/tabular/predict/batch`, `POST /v1/tabular/drift` | Vectorized batch inference (bounded by `MAX_BATCH_SIZE`) and live Population Stability Index (`PSI`) + 2-sample Kolmogorov–Smirnov (`ks_2samp`) drift analysis on `mean_radius` |
+| **`vision`** | `GET /v1/vision/schema`, `POST /v1/vision/predict`, `POST /v1/vision/annotate` | Multipart PNG/JPG upload (`MAX_CONTENT_LENGTH` + `Image.MAX_IMAGE_PIXELS` bomb protection), RGBA→grayscale & inverted-canvas centering, `torch.inference_mode()` top-3 digit probabilities, and annotated `140×140` binary PNG output |
+| **`jobs`** | `POST /v1/jobs`, `GET /v1/jobs/<job_id>` | Asynchronous `202 Accepted` batch inference queue backed by `ThreadPoolExecutor` with polling URL |
+| **`catalog`** | `GET /v1/models`, `GET /v1/models/<model_id>`, `POST /v1/models/<model_id>/predict` | Lazy, SHA-256-verified discovery and uniform JSON inference across **all 34 exported model bundles** in `exported_models/` (`tabular`, `text`, `vision_28x28`, `basket`) |
+
+### 2. Modular 34-Algorithm Training & Export Registry (`model_training/`)
+
+Every algorithm script imports offline datasets from [`model_training/datasets.py`](./model_training/datasets.py) and serializes standardized, checksummed artifacts via `export_model_bundle()` in [`model_training/model_template.py`](./model_training/model_template.py):
+
+| Category Package | Count | Algorithm Scripts (`model_id`) | Exported Formats & Deployment Adapters |
+|:---|---:|:---|:---|
+| [`model_training/supervised/`](./model_training/supervised/) | 9 | `simple_linear_regression`, `multiple_linear_regression`, `polynomial_regression`, `logistic_regression`, `decision_tree_gini`, `decision_tree_entropy`, `gaussian_nb`, `multinomial_nb`, `bernoulli_nb` | `model.joblib` (`Pipeline` + scaler/vectorizer), `metadata.json`, `examples.json`, `_bundle.zip` |
+| [`model_training/unsupervised/`](./model_training/unsupervised/) | 7 | `kmeans_clustering`, `hierarchical_clustering`, `dbscan_clustering`, `apriori_association_rules`, `pca_reduction`, `truncated_svd`, `tsne_embedding` | `model.joblib` / `apriori_rules.json` + out-of-sample deployable adapters (`NearestCentroidAdapter`, `DBSCANRadiusAdapter`, `KNNEmbeddingAdapter`, `AprioriRecommenderAdapter`) |
+| [`model_training/ensemble/`](./model_training/ensemble/) | 8 | `bagging_classifier`, `adaboost_classifier`, `stacking_classifier`, `random_forest_classifier`, `gradient_boosting_classifier`, `xgboost_classifier`, `catboost_numeric`, `catboost_categorical` | `model.joblib` + native `model_native.json` (XGBoost), `model_native.cbm` (CatBoost), `CatBoostDataFrameAdapter` |
+| [`model_training/pytorch_dl/`](./model_training/pytorch_dl/) | 6 | `tabular_mlp`, `mnist_perceptron`, `mnist_deep_mlp`, `mnist_cnn`, `sentiment_rnn`, `sentiment_bilstm` | TorchScript `model_scripted.pt`, `model_state_dict.pt`, `model.onnx`, **OpenVINO IR (`openvino_ir/model.{xml,bin}`)**, plus `scaler.joblib` / `vocab.json` where needed |
+| [`model_training/tensorflow_dl/`](./model_training/tensorflow_dl/) | 4 | `keras_tabular_mlp`, `keras_mnist_mlp`, `keras_mnist_cnn`, `keras_sentiment_lstm` | Native Keras `model.keras`, **OpenVINO IR (`openvino_ir/model.{xml,bin}`)**, plus `scaler.joblib` / `vocab.json` where needed |
+
+Batch orchestration and end-to-end verification live in [`model_training/train_all.py`](./model_training/train_all.py) (which merges runs into `exported_models/catalog.json`) and [`model_training/test_exported_models.py`](./model_training/test_exported_models.py) (which verifies all 34 `.zip` bundles, SHA-256 integrity, native/ONNX/OpenVINO exports, prediction parity against `examples.json`, and live Flask `/v1/models` HTTP behavior including `400`/`404`/`415`/`422` guards).
 
 ---
 
 ## 🔄 The 8-Step Pedagogical Template
 
-To establish rigorous engineering discipline and cognitive predictability, every algorithm across all six notebooks strictly adheres to an identical **8-step workflow**:
+To establish rigorous engineering discipline and cognitive predictability, every algorithm across the six foundational implementation notebooks follows an identical **8-step workflow**:
 
 ```mermaid
 flowchart LR
@@ -235,7 +370,7 @@ If you have never built a machine learning model before, imagine you are a **Mas
 > **PCA is the mathematical camera operator** that rotates around your high-dimensional data and finds the exact angle that captures the maximum spread and detail in the fewest snapshots.
 
 * **Underlying Logic:** Orthogonal linear transformation projecting data onto axes of maximum variance while eliminating multicollinearity.
-* **ed Variance Ratio:** $\text{EVR}_k = \frac{\lambda_k}{\sum_{j=1}^p \lambda_j}$
+* **Explained Variance Ratio:** $\text{EVR}_k = \frac{\lambda_k}{\sum_{j=1}^p \lambda_j}$
 
 ---
 
@@ -348,8 +483,11 @@ flowchart TD
     SPATIAL --> CNN1["Convolution, Pooling & Feature Hierarchies"]
     SEQUENTIAL --> RNN1["Vanilla RNN (Hidden State Recurrence)"]
     SEQUENTIAL --> LSTM1["LSTM (Gated Cell State Highway)"]
-    PROD --> PROD1["CIFAR-10 (Augmentation, BatchNorm, Schedulers)"]
+    PROD --> PROD1["Production Pipelines (BatchNorm, Augmentation, Schedulers, Checkpointing)"]
 ```
+
+#### 0. Framework Foundations & Tabular Starter Pipeline (Section 0 & Section 1)
+Both [`NeuralNetworks_PyTorch.ipynb`](./NeuralNetworks_PyTorch.ipynb) and [`NeuralNetworks_TensorFlow.ipynb`](./NeuralNetworks_TensorFlow.ipynb) begin with hands-on **Section 0** component labs (Tensor creation/broadcasting, Linear Algebra ops, Autodiff via `torch.autograd` vs. `tf.GradientTape` / `@tf.function`, `Dataset`/`DataLoader` vs. `tf.data.Dataset`, `nn.Module` vs. Keras `Sequential`/`Functional`/`Subclassing` APIs) before assembling a complete first tabular neural network classifier in **Section 1** on Scikit-Learn's Breast Cancer Wisconsin dataset.
 
 #### 1. Basics of Neural Networks (Perceptron & Deep MLP)
 > 🍋 **Layman's Analogy:**
@@ -417,7 +555,7 @@ flowchart TD
 
 ---
 
-#### 5. Practical Deep Learning Pipelines (CIFAR-10)
+#### 5. Practical Deep Learning Pipelines (BatchNorm, Augmentation & Scheduling)
 > 🍋 **Layman's Analogy:**
 > Building a production-grade neural network is like preparing a gourmet feast:
 > - You need **quality ingredients** prepped properly (**Data Augmentation**: rotating and flipping pictures so the model doesn't just memorize one exact angle).
@@ -547,6 +685,47 @@ flowchart LR
 * **Operational Intensity:** FLOPs per Byte transferred from memory ($\frac{\text{FLOPs}}{\text{Byte}}$).
 * When a model is **Memory-Bound** (low intensity, e.g. batch size 1 or RNNs), quantizing to INT8 cuts memory bandwidth in half or a quarter, directly accelerating inference. When **Compute-Bound** (large convolutions or large batch sizes), INT8 hardware instructions (VNNI, AMX) quadruple the compute ceiling.
 
+#### 7. Dynamic Shapes, Performance Hints & Multi-Device Execution (12-Module OpenVINO Curriculum)
+Covered in depth with interactive labs and exam drills in [`OpenVINO_Learning_and_MCQ_Preparation.ipynb`](./OpenVINO_Learning_and_MCQ_Preparation.ipynb):
+* **Dynamic Reshaping & Layouts:** Setting flexible batch/spatial bounds via `ov.PartialShape`, `ov.Dimension`, `.reshape()`, and `ov.set_batch()`, alongside `NCHW` (PyTorch default) vs. `NHWC` (TensorFlow/Image sensor default) conversion inside `PrePostProcessor`.
+* **Performance Hints & Model Caching:** Selecting `ov.properties.hint.PerformanceMode.LATENCY` (minimizes per-request delay) vs. `THROUGHPUT` (maximizes concurrent streams/FPS), plus `cache_dir` to skip repeated JIT device compilation across restarts.
+* **Heterogeneous & Virtual Devices:** Routing graphs automatically via `AUTO`, load-balancing across accelerators with `MULTI` / `CUMULATIVE_THROUGHPUT`, or partitioning fallback operators across hardware with `HETERO`.
+
+---
+
+### Part VI: Production ML & DL Model Serving (Flask, WSGI & Observability)
+
+> 🍋 **Layman's Analogy:**
+> **Training in a Notebook vs. Running a 24/7 Restaurant Kitchen:**
+> Experimenting in a Jupyter notebook is like testing recipes at home in your own kitchen—you cook one dish at a time, wait for the oven to warm up, and tweak spices by hand.
+> Serving models in production via **Flask** is running a commercial restaurant counter: the ovens are **already pre-heated at startup** (Startup Singleton `ModelRegistry` + warmup), incoming orders must pass strict allergy and menu checks before reaching the stove (JSON schema & `NaN` validation), multiple skilled chefs serve simultaneous tables safely (Waitress thread pools / Gunicorn worker processes + `torch.inference_mode()`), slow catering orders get a claim ticket instead of blocking the checkout line (`202 Accepted` async jobs), and health inspectors continuously monitor food freshness and ticket times (`/healthz`, `/readyz`, `/v1/tabular/drift`, Prometheus `/metrics`).
+
+```mermaid
+flowchart LR
+    C["Client Request (JSON / Image)"] --> V["Schema & Safety Guards (400 / 413 / 415 / 422)"]
+    V --> L["LRU Prediction Cache (Canonical Key Hash)"]
+    L -->|Miss| R["Startup Singleton ModelRegistry (torch.inference_mode / sklearn Pipeline)"]
+    R --> O["Response + X-Request-ID + Structured Log + /metrics"]
+    L -->|Hit| O
+```
+
+#### 1. Application Factory, Startup Singleton & Thread Safety
+* **Application Factory (`create_app`):** Encapsulates configuration (`ProductionConfig`, `DevelopmentConfig`, `TestingConfig`), dependency initialization, and `Blueprint` registration cleanly without global import side effects—making `app.test_client()` and multi-environment deployment reproducible.
+* **Startup Singleton vs. Per-Request Anti-Pattern:** Loading multi-megabyte `.joblib` or `.pt` weights inside a request handler adds severe disk I/O and memory churn per API call. `ModelRegistry.load_and_warmup()` loads artifacts once at boot, verifies SHA-256 digests against `metadata.json`, runs dummy warmup passes, and exposes readiness via `/readyz` (`200` vs. `503`).
+* **Concurrency & RCE Guards:** Deep learning inference runs strictly under `with torch.inference_mode():`, boolean/`NaN`/`Inf` tabular values and unexpected JSON keys return deterministic `422 ValidationError` responses, and multipart image endpoints enforce `MAX_CONTENT_LENGTH` and `Image.MAX_IMAGE_PIXELS` bounds to stop memory/decompression bomb attacks.
+
+#### 2. Production WSGI Servers (Waitress & Gunicorn) & Scaling
+* **Development Reloader Trap:** Flask's built-in development server is single-purpose and its auto-reloader (`--reload`) spawns a child process—loading heavy ML/DL models twice and exhausting RAM.
+* **Waitress (Windows/Cross-Platform):** Pure-Python multi-threaded WSGI server (`waitress-serve --call app:create_app`), matching `app.py --mode serve --server waitress --threads 4`. Works cleanly with thread-safe C-extensions (NumPy, PyTorch, Scikit-Learn) that release the GIL during matrix math.
+* **Gunicorn (Linux/Container):** Pre-fork multi-process WSGI server (`gunicorn -w 2 --preload "app:create_app()"`). Passing `--preload` loads shared model weights once in the master process before forking workers so OS Copy-on-Write (`CoW`) reduces total RAM footprint.
+* **Non-Blocking Async Queues:** Heavy batch jobs return HTTP `202 Accepted` from `POST /v1/jobs` with a polling handle (`GET /v1/jobs/<job_id>`) while background threads process work asynchronously.
+
+#### 3. Drift Detection & SRE Observability
+* **Population Stability Index ($\text{PSI}$):** Measures covariate distribution shift between baseline training quantiles ($E_i$) and live production inputs ($A_i$):
+  $$\text{PSI} = \sum_{i=1}^B (A_i - E_i) \cdot \ln\left(\frac{A_i}{E_i}\right)$$
+  Combined in `POST /v1/tabular/drift` with a two-sample **Kolmogorov–Smirnov (`ks_2samp`)** hypothesis test.
+* **Golden Signals & Tracing:** `app.py` attaches `X-Request-ID` headers to every response, emits structured JSON logs with SHA-256 input prefixes and latency/confidence metadata, and exposes Prometheus-compatible `http_requests_total` counters and `inference_latency_ms_bucket` histograms at `GET /metrics`.
+
 ---
 
 ## 📚 Exhaustive API, Function & Module Reference
@@ -599,7 +778,7 @@ flowchart LR
 | `ConfusionMatrixDisplay`| `sklearn.metrics` | Visualizes the confusion matrix as a Seaborn-style annotated heatmap. |
 | `roc_curve`, `auc` | `sklearn.metrics` | Computes True Positive Rate vs. False Positive Rate across all thresholds; Area Under Curve measures discriminative ability. |
 | `mean_squared_error` | `sklearn.metrics` | $\text{MSE} = \frac{1}{n} \sum (y_i - \hat{y}_i)^2$. Penalizes large regression errors quadratically. |
-| `r2_score` | `sklearn.metrics` | $R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$. Proportion of variance ed by the model ($1.0$ is perfect). |
+| `r2_score` | `sklearn.metrics` | $R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$. Proportion of variance explained by the model ($1.0$ is perfect). |
 | `silhouette_score` | `sklearn.metrics` | Measures cluster separation and cohesion ($s \in [-1, 1]$; values $> 0.5$ indicate well-defined clusters). |
 | `davies_bouldin_score`| `sklearn.metrics` | Average similarity measure between each cluster and its most similar one (lower values indicate better clustering). |
 | `calinski_harabasz_score`| `sklearn.metrics` | Variance Ratio Criterion: ratio of between-cluster dispersion to within-cluster dispersion (higher is better). |
@@ -642,6 +821,20 @@ flowchart LR
 | `nncf.quantize` | `nncf` | `model`, `calibration_dataset`, `preset=PERFORMANCE` | Post-Training Quantization (PTQ) generating 8-bit integer weights ($FP32 \to INT8$) with $<1\%$ accuracy drop. |
 | `benchmark_app` | `openvino.tools` (CLI) | `-m model.xml -d CPU -hint latency\|throughput` | Official Intel HPC benchmarking tool measuring strictly isolated inference throughput (FPS) and latency percentiles. |
 
+### 6. Production Flask Serving, WSGI & Universal Bundle APIs (`app.py` & `model_training/`)
+
+| Class / Function | Module / Package | Key Parameters & Purpose |
+|:---|:---|:---|
+| `create_app` | `app` | Application Factory configuring `BaseConfig`/`TestingConfig`/`ProductionConfig`, `ModelRegistry`, `ServiceState`, `SharedBundleManager`, and all 5 Blueprints. |
+| `ModelRegistry` | `app` | Thread-safe startup singleton verifying SHA-256 digests, loading `joblib` + TorchScript models once, and running warmup passes. |
+| `SharedBundleManager` | `app` | Lazy, thread-safe registry discovering and serving all 34 bundles in `exported_models/` via `/v1/models/*`. |
+| `torch.jit.script` / `load` | `torch.jit` | Serializes and loads graph-compiled PyTorch models (`model_scripted.pt`) without requiring source class definitions at runtime. |
+| `torch.inference_mode` | `torch` | Disables autograd tracking and version counters for lower-overhead, thread-safe PyTorch forward passes during HTTP serving. |
+| `waitress.serve` | `waitress` | Cross-platform production WSGI server handling multi-threaded HTTP requests (`app.py --mode serve --server waitress`). |
+| `scipy.stats.ks_2samp` | `scipy.stats` | Non-parametric 2-sample Kolmogorov–Smirnov test paired with `compute_psi()` inside `POST /v1/tabular/drift`. |
+| `export_model_bundle` | `model_training.model_template` | Unified exporter saving native weights, ONNX, OpenVINO IR, `metadata.json` SHA-256 checksums, `examples.json`, and `_bundle.zip` archives. |
+| `load_model_bundle` | `model_training.model_template` | Reloads and checksum-verifies any exported directory, `metadata.json`, or `_bundle.zip` into a uniform `ModelBundle.predict()` interface. |
+
 ---
 
 ## 📊 Evaluation Metrics & Interpretation Guide
@@ -675,6 +868,15 @@ $$\begin{array}{c|c|c}
 | **Model Size on Disk / RAM** | $\text{Size (MB)} = \frac{N_{\text{parameters}} \times \text{Bytes per Parameter}}{10^6}$ | FP32: 4 bytes/weight; FP16: 2 bytes/weight; INT8: 1 byte/weight ($75\%$ compression). Dictates edge device memory feasibility. |
 | **Accuracy Degradation ($\Delta_{\text{acc}}$)** | $\text{Accuracy}_{\text{Baseline (FP32)}} - \text{Accuracy}_{\text{Quantized (INT8)}}$ | Quantization fidelity check. Production deployments require $|\Delta_{\text{acc}}| < 1.0\%$. |
 
+### 🛡️ Production Serving & Drift Monitoring Metrics (`app.py`)
+
+| Metric | Rule / Threshold | Engineering Significance |
+|:---|:---|:---|
+| **Population Stability Index ($\text{PSI}$)** | `< 0.10`: `stable`<br>`0.10 – 0.25`: `moderate`<br>`>= 0.25`: `critical` | Quantifies feature distribution shift between baseline training data and live traffic on `POST /v1/tabular/drift`. |
+| **KS Test (`ks_2samp`)** | Test statistic $D \in [0, 1]$ & p-value $p$ | Complementary non-parametric hypothesis test verifying whether live feature samples diverge significantly from training distribution. |
+| **Liveness vs. Readiness** | `/healthz` (`200`), `/readyz` (`200` / `503`) | Orchestrators keep live containers alive while routing traffic only after `ModelRegistry` finishes SHA-256 verification and warmup. |
+| **Observability Scrape (`/metrics`)** | `http_requests_total`, `inference_latency_ms_bucket` | Prometheus counters by `(route, status)` and latency histogram buckets (`1.0` ms to `100.0` ms + `+Inf`) tracking saturation and tail errors. |
+
 ---
 
 ## 🌐 Curated Online Resources & Interactive Visualizers
@@ -685,9 +887,9 @@ $$\begin{array}{c|c|c}
 |:---|:---|:---|
 | **Naftali Harris Clustering Visualizers** | [Visualizing K-Means Clustering](https://www.naftaliharris.com/blog/visualizing-k-means-clustering/)<br>[Visualizing DBSCAN Clustering](https://www.naftaliharris.com/blog/visualizing-dbscan-clustering/) | Step-by-step interactive animations showing centroid jumps in Lloyd's algorithm and $\epsilon$-density wave propagation in DBSCAN across non-convex smiley/spiral datasets. |
 | **Distill.pub t-SNE Interactive Guide** | [How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/) | Interactive widgets showing how perplexity, step size, and cluster distance behave under t-SNE projections; clarifies why distance between clusters cannot be interpreted literally. |
-| **Seeing Theory (Brown University)** | [Seeing Theory: Visual Statistics](https://seeing-theory.brown.edu/) | Visual ers of Bayes' Theorem, Compound Probabilities, Regression lines, and confidence intervals. |
+| **Seeing Theory (Brown University)** | [Seeing Theory: Visual Statistics](https://seeing-theory.brown.edu/) | Visual explainers of Bayes' Theorem, Compound Probabilities, Regression lines, and confidence intervals. |
 | **TensorFlow Playground** | [playground.tensorflow.org](https://playground.tensorflow.org/) | Real-time browser playground showing decision boundary morphing, non-linear feature expansion, and overfitting. |
-| **MLU- (Amazon Machine Learning)** | [MLU- Visual Articles](https://mlu-.github.io/) | Beautiful visual, interactive articles on Decision Trees, Random Forests, Logistic Regression, Linear Regression, and ROC/AUC curves. |
+| **MLU-Explain (Amazon Machine Learning)** | [MLU-Explain Visual Articles](https://mlu-explain.github.io/) | Beautiful visual, interactive articles on Decision Trees, Random Forests, Logistic Regression, Linear Regression, and ROC/AUC curves. |
 
 ### 2. Conceptual Video Breakdowns & Lecture Series
 
@@ -730,13 +932,16 @@ $$\begin{array}{c|c|c}
 * [Intel® OpenVINO™ Documentation & Tutorials](https://docs.openvino.ai/)
 * [Neural Network Compression Framework (NNCF)](https://github.com/openvinotoolkit/nncf)
 * [Intel Open Model Zoo](https://github.com/openvinotoolkit/open_model_zoo)
+* [Flask Official Documentation](https://flask.palletsprojects.com/)
+* [Waitress WSGI Server Documentation](https://docs.pylonsproject.org/projects/waitress/)
+* [Gunicorn WSGI HTTP Server Documentation](https://docs.gunicorn.org/)
 
 ---
 
 ## 💻 Environment Setup & Execution
 
 ### 1. Prerequisites
-- Python 3.10+ (64-bit recommended)
+- Python 3.10+ (64-bit recommended; project environment tested on Python 3.13)
 - Git
 
 ### 2. Virtual Environment Setup
@@ -744,7 +949,7 @@ Clone the repository and initialize a virtual environment:
 
 ```powershell
 # Clone repository
-git clone https://github.com/<your-repo>/ACC-HPC2026-AIML.git
+git clone https://github.com/ayush1512/ACC-HPC2026-AIML.git
 cd ACC-HPC2026-AIML
 
 # Create virtual environment
@@ -758,10 +963,16 @@ python -m pip install --upgrade pip
 ```
 
 ### 3. Install Dependencies
-Install all core machine learning, deep learning, and OpenVINO inference libraries using `requirements.txt`:
+Install the core machine learning, deep learning, and OpenVINO inference dependencies from [`requirements.txt`](./requirements.txt):
 
 ```powershell
 pip install -r requirements.txt
+```
+
+For the **Production Flask API (`app.py`)**, the **Flask Deployment MCQ Notebook**, and interactive **`QuizEngine` widgets**, also install the serving & UI packages (if not already present in your environment):
+
+```powershell
+pip install flask waitress pillow ipywidgets
 ```
 
 ### 4. Launch Jupyter Notebooks
@@ -772,10 +983,59 @@ jupyter lab
 ```
 
 Open:
-- [`Supervised.ipynb`](./Supervised.ipynb) for regression, logistic models, trees, and Naïve Bayes.
+- [`Supervised.ipynb`](./Supervised.ipynb) for regression, logistic models, decision trees, and Naïve Bayes.
 - [`Unsupervised.ipynb`](./Unsupervised.ipynb) for clustering, association rules, SVD/t-SNE, and PCA.
-- [`Ensemble.ipynb`](./Ensemble.ipynb) for bagging, boosting, stacking, and benchmark leaderboards.
-- [`NeuralNetworks_PyTorch.ipynb`](./NeuralNetworks_PyTorch.ipynb) for Deep Learning using PyTorch (Perceptron, MLP, CNN, RNN, LSTM, CIFAR-10).
-- [`NeuralNetworks_TensorFlow.ipynb`](./NeuralNetworks_TensorFlow.ipynb) for Deep Learning using TensorFlow / Keras (Perceptron, MLP, CNN, RNN, LSTM, CIFAR-10).
-- [`OpenVINO_Inference_Deployment.ipynb`](./OpenVINO_Inference_Deployment.ipynb) for High-Performance Inference & Deployment (OpenVINO IR, NNCF INT8 Quantization, AsyncInferQueue, HPC Benchmarking).
+- [`Ensemble.ipynb`](./Ensemble.ipynb) for bagging, boosting, stacking, CatBoost, XGBoost, and benchmark leaderboards.
+- [`NeuralNetworks_PyTorch.ipynb`](./NeuralNetworks_PyTorch.ipynb) for PyTorch core basics (`0.1`–`0.6`), tabular NN classifier, Perceptron, Deep MLP, CNN, RNN, and Bidirectional LSTM.
+- [`NeuralNetworks_TensorFlow.ipynb`](./NeuralNetworks_TensorFlow.ipynb) for TensorFlow/Keras basics (`0.1`–`0.6`), tabular NN classifier, Perceptron, Deep MLP, `tf.GradientTape` custom loop, CNN, RNN, Bidirectional LSTM, and deployment notes.
+- [`OpenVINO_Inference_Deployment.ipynb`](./OpenVINO_Inference_Deployment.ipynb) for OpenVINO IR, NNCF INT8 quantization, `AsyncInferQueue`, and CIFAR-10 HPC benchmarking.
+- [`OpenVINO_Learning_and_MCQ_Preparation.ipynb`](./OpenVINO_Learning_and_MCQ_Preparation.ipynb) for the 12-module OpenVINO curriculum, `MNISTEdgeCNN` labs, interactive MCQ drills, cheat sheet, and 30-question Mock Exam.
+- [`Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb`](./Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb) for the 12-module Flask deployment curriculum, interactive labs, cheat sheet, and 30-question Mock Exam.
+
+### 5. Train, Export & Verify All 34 Model Bundles (`model_training/`)
+Generate portable, SHA-256-verified bundles, `catalog.json`, ONNX/OpenVINO IR exports, and `_bundle.zip` archives into `exported_models/`:
+
+```powershell
+# Train and export all 34 models across all 5 categories
+python -m model_training.train_all
+
+# Optional: train a single category (supervised | unsupervised | ensemble | pytorch_dl | tensorflow_dl)
+python -m model_training.train_all --category pytorch_dl
+
+# Optional: train specific scripts or run a single algorithm module standalone
+python -m model_training.train_all --only logistic_regression mnist_cnn
+python -m model_training.pytorch_dl.mnist_cnn
+
+# Verify zip extraction, SHA-256 integrity, native/ONNX/OpenVINO exports, example parity, and Flask /v1/models routes
+python -m model_training.test_exported_models
+```
+
+### 6. Run & Test the Flask Inference Service (`app.py`)
+[`app.py`](./app.py) includes built-in CLI modes to export artifacts, execute the end-to-end integration self-test suite, or launch production WSGI serving:
+
+```powershell
+# Run the built-in automated integration, validation, drift, vision, async job & catalog suite
+python app.py --mode test
+
+# Export reference Breast Cancer sklearn Pipeline & TorchScript MNISTFlaskCNN artifacts only
+python app.py --mode export
+
+# Start the production Waitress WSGI server on http://127.0.0.1:8000 (browse /ui for interactive console)
+python app.py --mode serve --server waitress --host 127.0.0.1 --port 8000 --threads 4
+
+# Or launch directly via Waitress / Gunicorn WSGI entrypoints
+waitress-serve --call app:create_app
+# Linux / Docker:
+# gunicorn -w 2 --preload "app:create_app()"
+```
+
+**Useful Environment Variables (`app.py`):**
+- `APP_ENV`: `production` (default), `development`, or `testing`
+- `MODEL_DIR`: directory for reference tabular/vision artifacts (defaults to system temp workspace `flask_ml_dl_course/exported_models`)
+- `SHARED_MODEL_DIR`: path to the 34-model catalog directory (default: `exported_models`)
+- `MNIST_DATA_ROOT`: local offline MNIST folder (default: `./data`)
+- `VERIFY_SHA256`: `"1"` (default) to enforce SHA-256 verification on startup/bundle load
+- `MAX_CONTENT_LENGTH` / `MAX_BATCH_SIZE`: request payload guard limits (`5 MiB` / `128` rows by default)
+- `LOG_STRUCTURED`: set to `"1"` to emit JSON inference request logs via Python logging
+
 
