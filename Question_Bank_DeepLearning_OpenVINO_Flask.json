@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "Which expression describes the output of a basic artificial neuron before its activation?",
+    "options": [
+      "\\(z = \\mathbf{w}^{T}\\mathbf{x} + b\\)",
+      "\\(z = \\mathbf{w} + \\mathbf{x} + b\\)",
+      "\\(z = \\mathbf{w}^{T} + \\mathbf{x}b\\)",
+      "\\(z = \\mathbf{x}^{T}\\mathbf{x}\\)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does the ReLU activation compute for an input \\(z\\)?",
+    "options": [
+      "\\(1/(1+e^{-z})\\)",
+      "\\(\\max(0,z)\\)",
+      "\\(e^z/\\sum_j e^{z_j}\\)",
+      "\\(z^2\\)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Why can sigmoid activations slow learning in deep networks?",
+    "options": [
+      "They always produce negative outputs.",
+      "They have no derivative.",
+      "Their gradients can become very small for large-magnitude inputs.",
+      "They require integer-valued inputs."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary purpose of softmax in a multiclass classifier?",
+    "options": [
+      "Normalize image pixels to the range 0–255.",
+      "Remove all negative weights.",
+      "Compute the model's gradients.",
+      "Convert logits into a probability distribution over classes."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Which loss is commonly used for multiclass classification with one-hot labels?",
+    "options": [
+      "Categorical cross-entropy",
+      "Mean absolute error",
+      "Hinge loss only",
+      "\\(R^2\\)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is backpropagation used to compute?",
+    "options": [
+      "The model's input dimensions",
+      "Gradients of the loss with respect to model parameters",
+      "The number of training examples",
+      "The class labels from raw features"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "In PyTorch, which operation calculates gradients from a scalar loss?",
+    "options": [
+      "`optimizer.step()`",
+      "`model.eval()`",
+      "`loss.backward()`",
+      "`torch.save()`"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "In a typical PyTorch training iteration, which order is correct?",
+    "options": [
+      "`step()` → `backward()` → `zero_grad()`",
+      "`eval()` → `step()` → `backward()`",
+      "`save()` → `zero_grad()` → prediction",
+      "`zero_grad()` → forward pass and loss → `backward()` → `step()`"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Which pair of running statistics does Adam use to adapt parameter updates?",
+    "options": [
+      "First and second moments of the gradients",
+      "Minimum and maximum weight",
+      "Training and validation accuracy",
+      "Mean and median of the labels"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the main regularization effect of dropout during training?",
+    "options": [
+      "It permanently removes input features from the dataset.",
+      "It randomly disables some activations, reducing co-adaptation.",
+      "It increases the number of labels.",
+      "It guarantees zero training error."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Why should a preprocessing scaler be fit only on the training split?",
+    "options": [
+      "To ensure the scaler has more parameters",
+      "To avoid using floating-point values",
+      "To prevent information from the evaluation data leaking into training",
+      "To make the model deterministic"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the main role of a mini-batch `DataLoader`?",
+    "options": [
+      "Export the model to OpenVINO IR",
+      "Automatically choose the loss function",
+      "Convert labels into images",
+      "Provide batches of examples to the training loop"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What does an MLP's dense layer do?",
+    "options": [
+      "Applies a learned affine transformation to its inputs.",
+      "Sorts the input samples by label.",
+      "Applies a spatial max operation only.",
+      "Stores the validation set."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Why do neural networks need nonlinear activation functions between linear layers?",
+    "options": [
+      "They reduce every output to an integer.",
+      "Without them, stacked linear layers still represent a linear transformation.",
+      "They replace the need for training data.",
+      "They prevent matrix multiplication."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What property makes a CNN well suited to image data?",
+    "options": [
+      "It treats every pixel as an unrelated class.",
+      "It requires a recurrent state for each pixel.",
+      "It uses local receptive fields and shared convolutional filters.",
+      "It removes all spatial structure before feature extraction."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the benefit of weight sharing in a convolutional layer?",
+    "options": [
+      "Every image receives a separately trained filter.",
+      "The network no longer needs an optimizer.",
+      "It makes the image dimensions dynamic.",
+      "The same filter can detect a feature at different spatial positions with fewer parameters."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Which statement about max pooling is correct?",
+    "options": [
+      "It selects the maximum value in each pooling window and can reduce spatial dimensions.",
+      "It learns a separate weight for every input pixel.",
+      "It converts a sequence into token IDs.",
+      "It computes the cross-entropy loss."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "For a convolution with input height 28, kernel size 3, padding 1, and stride 1, what is the output height?",
+    "options": [
+      "26",
+      "28",
+      "27",
+      "30"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Why is a flattening operation often used before a dense classifier head in a CNN?",
+    "options": [
+      "To add a recurrent hidden state.",
+      "To normalize convolution weights.",
+      "To turn spatial feature maps into a vector for dense layers.",
+      "To convert logits to probabilities."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does the hidden state in a vanilla RNN represent?",
+    "options": [
+      "The fixed number of classes in the output.",
+      "The learning rate for each layer.",
+      "The image width after pooling.",
+      "A running representation that is updated as sequence elements are processed."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the purpose of an embedding layer for token IDs?",
+    "options": [
+      "Map discrete token IDs to learned dense vectors.",
+      "Convert a model into a Flask route.",
+      "Pad every sequence with random labels.",
+      "Compute image convolutions."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does Backpropagation Through Time (BPTT) do?",
+    "options": [
+      "Measures inference latency in milliseconds.",
+      "Applies gradient computation through the unrolled steps of a recurrent network.",
+      "Converts floating-point weights to integers.",
+      "Splits a dataset into training and testing files."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What causes the vanishing-gradient problem in a vanilla RNN?",
+    "options": [
+      "The model uses a softmax output.",
+      "The input sequence has padding.",
+      "Repeated gradient multiplications can shrink gradients across many time steps.",
+      "The hidden state is stored as a tensor."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which LSTM gate controls how much previous cell-state information is retained?",
+    "options": [
+      "Output gate",
+      "Input gate",
+      "Padding gate",
+      "Forget gate"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Which equation best describes the LSTM cell-state update?",
+    "options": [
+      "\\(C_t = f_t \\odot C_{t-1} + i_t \\odot \\tilde{C}_t\\)",
+      "\\(C_t = x_t + y_t\\)",
+      "\\(C_t = \\operatorname{softmax}(h_t)\\)",
+      "\\(C_t = \\max(0, C_{t-1})\\)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is a bidirectional LSTM designed to do?",
+    "options": [
+      "Process two unrelated datasets with one optimizer.",
+      "Process a sequence in both forward and reverse directions.",
+      "Replace the input embedding with pooling.",
+      "Train only on the last sequence element."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "During training, what does Batch Normalization use to normalize activations?",
+    "options": [
+      "The class names",
+      "The model's serialized file size",
+      "The current mini-batch statistics",
+      "The number of convolution filters only"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Why should dropout usually be disabled during evaluation?",
+    "options": [
+      "Evaluation requires updating the model's weights.",
+      "Dropout changes the target labels.",
+      "It converts tensors to NumPy arrays.",
+      "Evaluation should use the full trained network rather than randomly dropping activations."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is a key purpose of data augmentation such as random crops or flips?",
+    "options": [
+      "Increase training diversity and encourage robust features.",
+      "Make the validation set part of the training set.",
+      "Reduce the number of output classes.",
+      "Replace the need for an evaluation set."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does a learning-rate scheduler commonly do during training?",
+    "options": [
+      "Shuffles the class names after each epoch.",
+      "Adjusts the learning rate over time to support optimization.",
+      "Changes the input tensor rank.",
+      "Converts a CNN to an RNN."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of saving the best validation checkpoint?",
+    "options": [
+      "Save only the final batch of input data.",
+      "Prevent the training loss from being computed.",
+      "Preserve the model state that performed best on validation data.",
+      "Store the optimizer's source code."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does `torch.inference_mode()` provide when running inference?",
+    "options": [
+      "A context that computes and stores gradients.",
+      "A replacement for the model architecture.",
+      "Automatic model quantization.",
+      "An inference context that avoids autograd tracking overhead."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the purpose of calling `model.eval()` in PyTorch?",
+    "options": [
+      "Put modules such as dropout and batch normalization into evaluation behavior.",
+      "Clear the model's learned parameters.",
+      "Start a new optimizer.",
+      "Convert the model to a dataset."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "In TensorFlow, what does `tf.GradientTape` record?",
+    "options": [
+      "Flask request headers.",
+      "Operations needed to calculate gradients.",
+      "OpenVINO device discovery results.",
+      "The dataset's filenames only."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common purpose of decorating a TensorFlow function with `@tf.function`?",
+    "options": [
+      "Turn it into a Flask blueprint.",
+      "Disable all gradient calculations.",
+      "Trace it into a graph for optimized execution.",
+      "Convert labels to JSON."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "In Keras, which sequence is typical when using the high-level training API?",
+    "options": [
+      "`predict()` followed by `compile()`",
+      "`evaluate()` followed by `build()` only",
+      "`save()` followed by `fit()`",
+      "`compile()` followed by `fit()`"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is a logit?",
+    "options": [
+      "An unnormalized model score, often produced before softmax.",
+      "A validation-data filename.",
+      "A normalized image pixel.",
+      "A Flask status code."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "For a single-label classification problem with \\(C\\) classes, how many output scores does a standard classifier head usually produce?",
+    "options": [
+      "Exactly two, regardless of \\(C\\).",
+      "One score per class, for \\(C\\) scores.",
+      "One score for every training example.",
+      "No scores; only hidden states."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "In the PyTorch image convention shown in the repository, what is the usual four-dimensional CNN input layout?",
+    "options": [
+      "\\((H, W, B, C)\\)",
+      "\\((C, B, W, H)\\)",
+      "\\((B, C, H, W)\\)",
+      "\\((B, H, W)\\)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Why are variable-length text sequences often padded before batching?",
+    "options": [
+      "To make all words share the same token ID.",
+      "To remove the embedding layer.",
+      "To avoid calculating a loss.",
+      "To give sequences in a batch a common tensor length."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Which operation is performed during training but not during ordinary forward-only inference?",
+    "options": [
+      "Updating model weights with backpropagation",
+      "Producing predictions from a trained model",
+      "Loading an input tensor",
+      "Selecting an output tensor"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "In OpenVINO IR, what does the `.xml` file primarily describe?",
+    "options": [
+      "The complete Flask configuration",
+      "The model graph structure and operation information",
+      "The calibration dataset labels",
+      "The inference server's access logs"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the `.bin` file in a typical OpenVINO IR pair contain?",
+    "options": [
+      "Python source code for the model",
+      "HTTP responses from the service",
+      "Model weights and related binary data",
+      "Only the graph's operation names"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is one advantage of converting a framework model to an intermediate representation?",
+    "options": [
+      "It automatically improves the model's validation accuracy.",
+      "It removes the need to provide input data.",
+      "It converts every model into a decision tree.",
+      "It decouples deployment from the original training framework runtime."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the role of `ov.Core()`?",
+    "options": [
+      "Create the OpenVINO runtime core used to inspect devices and compile models.",
+      "Train a PyTorch neural network.",
+      "Start a Flask development server.",
+      "Create an NNCF calibration dataset."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does compiling a model for a device accomplish?",
+    "options": [
+      "Retrain the model using labeled data.",
+      "Prepare the model for execution by the selected OpenVINO device/plugin.",
+      "Export all Flask routes to JSON.",
+      "Calculate the validation split."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is constant folding?",
+    "options": [
+      "Replacing every weight with zero.",
+      "Repeating each input sample until the batch is full.",
+      "Evaluating constant parts of a graph ahead of runtime.",
+      "Folding model files into a ZIP archive."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Why can fusing convolution, batch normalization, and activation operations improve inference?",
+    "options": [
+      "It adds additional training epochs.",
+      "It increases the number of HTTP requests.",
+      "It guarantees identical performance on every device.",
+      "It can reduce intermediate memory traffic and kernel launches."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is a benefit of using `PrePostProcessor` for model I/O handling?",
+    "options": [
+      "Preprocessing and layout/type conversions can be incorporated into the inference graph.",
+      "It replaces the model's learned weights.",
+      "It performs Flask authentication.",
+      "It turns inference into training."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which OpenVINO type represents dimensions that may vary within specified bounds?",
+    "options": [
+      "`ov.FixedLabel`",
+      "`ov.PartialShape`",
+      "`ov.ModelWeight`",
+      "`ov.StaticTensor`"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What does the NCHW layout stand for?",
+    "options": [
+      "Names, classes, height, weights",
+      "Nodes, channels, hops, windows",
+      "Batch, channels, height, width",
+      "Normalization, convolution, height, width"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does the NHWC layout stand for?",
+    "options": [
+      "Batch, channels, height, width",
+      "Nodes, height, weights, classes",
+      "Names, hidden units, weights, channels",
+      "Batch, height, width, channels"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is a key difference between synchronous `infer()` and `AsyncInferQueue`?",
+    "options": [
+      "`infer()` blocks for a result, while the queue supports asynchronous request dispatch.",
+      "`infer()` trains the model, while the queue exports it.",
+      "The queue only works with XML files.",
+      "Synchronous inference requires a Flask application."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "When is an asynchronous inference queue especially useful?",
+    "options": [
+      "When a model has no inputs.",
+      "When overlapping inference requests with input preparation or other work can improve device utilization.",
+      "When training labels must be generated.",
+      "When converting a CSV file to JSON."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which performance hint prioritizes minimizing per-request delay?",
+    "options": [
+      "`THROUGHPUT`",
+      "`CUMULATIVE_THROUGHPUT`",
+      "`LATENCY`",
+      "`ACCURACY`"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which performance hint is intended to maximize processing rate across requests?",
+    "options": [
+      "`LATENCY`",
+      "`STATIC_SHAPE`",
+      "`SERIALIZATION`",
+      "`THROUGHPUT`"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Why configure an OpenVINO model cache directory?",
+    "options": [
+      "Reuse compiled model artifacts and reduce repeated compilation work.",
+      "Store incoming Flask passwords.",
+      "Save ground-truth labels during inference.",
+      "Change the model's architecture."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the general purpose of the `AUTO` device selection mode?",
+    "options": [
+      "Force every operation onto the CPU.",
+      "Let OpenVINO select a suitable available device for execution.",
+      "Partition every operator manually.",
+      "Automatically retrain the model."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the general purpose of `MULTI` device execution?",
+    "options": [
+      "Convert multiple models into a single label.",
+      "Run only one request at a time on the CPU.",
+      "Use multiple devices to improve aggregate throughput.",
+      "Apply image preprocessing on the client."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the general purpose of `HETERO` execution?",
+    "options": [
+      "Run the same model only on two CPUs.",
+      "Change an image's color space.",
+      "Create an HTTP reverse proxy.",
+      "Place supported portions of a graph on different devices, with fallback for other operations."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What kind of data is typically used to calibrate post-training quantization?",
+    "options": [
+      "Representative samples of model inputs",
+      "Only the model's source code",
+      "Flask request logs with no model inputs",
+      "Random class names without input tensors"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the role of NNCF in the repository's OpenVINO workflow?",
+    "options": [
+      "Serve Flask routes using Gunicorn.",
+      "Support model compression techniques such as post-training quantization.",
+      "Create recurrent hidden states.",
+      "Load Jupyter notebook cells."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common benefit of quantizing FP32 weights to INT8?",
+    "options": [
+      "Guaranteed higher model accuracy.",
+      "Elimination of the need for calibration.",
+      "Reduced model size and potential inference speed improvements on suitable hardware.",
+      "Automatic conversion of labels into features."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What should be checked after quantizing a model?",
+    "options": [
+      "Only the XML file's line count.",
+      "The number of Flask blueprints.",
+      "Whether training accuracy is exactly 100%.",
+      "Accuracy or task-metric retention as well as performance."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is `benchmark_app` used for?",
+    "options": [
+      "Measuring model inference performance with OpenVINO.",
+      "Training a sentiment model.",
+      "Testing Flask JSON validation.",
+      "Generating class labels for a dataset."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "In the Roofline model, attainable performance is bounded by which two quantities?",
+    "options": [
+      "Number of model layers and number of labels",
+      "Peak compute performance and operational intensity times memory bandwidth",
+      "Training accuracy and validation accuracy",
+      "Disk capacity and network latency"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "How is operational intensity commonly defined in the Roofline model?",
+    "options": [
+      "Model parameters per training epoch",
+      "Images per HTTP request",
+      "Floating-point operations per byte transferred from memory",
+      "Bytes per output class"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What characterizes a memory-bound workload?",
+    "options": [
+      "Its performance is limited only by the number of labels.",
+      "It never uses model weights.",
+      "It can only run on a GPU.",
+      "Its performance is limited primarily by data movement and memory bandwidth."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Why can asynchronous requests and multiple streams improve throughput?",
+    "options": [
+      "They can keep available compute resources busy while other requests wait or prepare data.",
+      "They reduce the number of model outputs to zero.",
+      "They eliminate all memory transfers.",
+      "They force every request to run sequentially."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "In a production inference service, what is the purpose of an SLA gate and fallback?",
+    "options": [
+      "Automatically change all input labels.",
+      "Detect when service targets are not met and provide a defined recovery path.",
+      "Guarantee that every model prediction is correct.",
+      "Skip health checks during deployment."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the main benefit of Flask's application factory pattern?",
+    "options": [
+      "It trains the model whenever a request arrives.",
+      "It replaces all HTTP methods with Python functions.",
+      "It creates configured app instances without relying on one global app setup.",
+      "It disables testing."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is a Flask `Blueprint` commonly used for?",
+    "options": [
+      "Serializing PyTorch weights.",
+      "Normalizing image pixels.",
+      "Measuring model accuracy.",
+      "Grouping related routes into reusable components."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Why does the repository load models at application startup rather than on every request?",
+    "options": [
+      "Avoid repeated disk I/O, loading time, and memory churn per request.",
+      "Ensure every request retrains the model.",
+      "Make route definitions dynamic.",
+      "Disable readiness checks."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What is the purpose of warming up a model after loading?",
+    "options": [
+      "Update model weights with production labels.",
+      "Run initial inference so startup/runtime initialization costs are paid before normal traffic.",
+      "Start the Flask debugger.",
+      "Convert every request to multipart data."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Why verify a model artifact's SHA-256 digest against metadata?",
+    "options": [
+      "Estimate the model's prediction confidence.",
+      "Calculate the server's request rate.",
+      "Check that the artifact matches its expected integrity value.",
+      "Convert the artifact into a TensorFlow model."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does `torch.inference_mode()` help ensure for PyTorch inference in the Flask app?",
+    "options": [
+      "The model is retrained for each client.",
+      "The input is automatically authenticated.",
+      "Flask routes are loaded from the model.",
+      "Gradient tracking is disabled during prediction."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "In this repository's health-check design, what does readiness indicate?",
+    "options": [
+      "Whether the service and its required model artifacts are ready to handle requests.",
+      "Whether the server has received any request ever.",
+      "Whether the model's training accuracy is 100%.",
+      "Whether the client is using JSON."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "When should an API return a validation error for tabular JSON?",
+    "options": [
+      "Whenever a request contains a valid feature.",
+      "When required features are missing, malformed, or invalid.",
+      "Only when the model returns a prediction.",
+      "When a health endpoint is requested."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Why does the repository specifically guard against booleans in numeric feature input?",
+    "options": [
+      "JSON does not support booleans.",
+      "Booleans cannot be sent over HTTP.",
+      "In Python, booleans behave like integers and can pass naïve numeric checks.",
+      "Flask converts every boolean to a file."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Why should `NaN` and infinity values be rejected during input validation?",
+    "options": [
+      "They are required for every classifier.",
+      "They are valid HTTP status codes.",
+      "They are equivalent to missing route definitions.",
+      "They are non-finite values that can break or undermine downstream model processing."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Why may NumPy scalar outputs need conversion before returning JSON?",
+    "options": [
+      "Standard JSON encoders may not serialize NumPy scalar types directly.",
+      "NumPy scalars cannot represent numbers.",
+      "Flask responses cannot contain strings.",
+      "JSON requires all predictions to be images."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which content type is commonly used to submit an uploaded image in a Flask form?",
+    "options": [
+      "`application/xml`",
+      "`multipart/form-data`",
+      "`text/plain` only",
+      "`application/javascript`"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What do request-size and image-pixel limits help defend against?",
+    "options": [
+      "Incorrect learning-rate schedules",
+      "Model quantization errors",
+      "Excessive memory use, including oversized uploads and decompression bombs",
+      "Duplicate route names only"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is `app.test_client()` useful for?",
+    "options": [
+      "Training the model through HTTP.",
+      "Uploading model files to OpenVINO.",
+      "Creating a production database.",
+      "Testing Flask routes and responses without starting a live external server."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Why should Flask's built-in development server not be used as the production serving strategy?",
+    "options": [
+      "It is intended for development and lacks the deployment characteristics of a production WSGI server.",
+      "It cannot define routes.",
+      "It only accepts XML files.",
+      "It automatically quantizes the model."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which server in the repository is a pure-Python, cross-platform WSGI option?",
+    "options": [
+      "Nginx",
+      "Waitress",
+      "NNCF",
+      "`benchmark_app`"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which description best matches Gunicorn's worker model?",
+    "options": [
+      "A model quantizer that uses multiple GPUs.",
+      "A Flask blueprint for image uploads.",
+      "A pre-fork WSGI server that can run multiple worker processes.",
+      "A synchronous-only HTTP client."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is a possible benefit of Gunicorn's `--preload` option for model-serving workers?",
+    "options": [
+      "Reload the model on every request.",
+      "Disable worker processes.",
+      "Force the model to run on a GPU.",
+      "Load the app before forking so copy-on-write can reduce duplicated memory."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Why might an API return HTTP `202 Accepted` for a long-running job?",
+    "options": [
+      "The job was accepted for asynchronous processing and is not necessarily complete yet.",
+      "The input JSON is malformed.",
+      "The requested route does not exist.",
+      "The server has completed the prediction synchronously."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "How does a client typically retrieve the status of an accepted background job?",
+    "options": [
+      "Resend the model's training dataset.",
+      "Poll a job-status endpoint using the returned job identifier.",
+      "Restart the Flask app.",
+      "Read the server's in-memory model weights."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is the purpose of an `X-Request-ID` response header?",
+    "options": [
+      "Identify the model's output class.",
+      "Store the client's password.",
+      "Correlate a particular request across responses, logs, and diagnostics.",
+      "Indicate the model's tensor layout."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What does the `/metrics` endpoint expose in this repository?",
+    "options": [
+      "The complete training dataset.",
+      "The model's private weights as JSON.",
+      "A list of installed Python packages only.",
+      "Prometheus-compatible request and inference-latency metrics."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What does Population Stability Index (PSI) help measure?",
+    "options": [
+      "Distribution shift between a reference population and live inputs.",
+      "The number of Flask routes.",
+      "The model's serialized file checksum.",
+      "The number of optimizer updates."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "What does a two-sample Kolmogorov–Smirnov test compare?",
+    "options": [
+      "Whether two Flask routes share a URL.",
+      "Whether two samples may come from different distributions.",
+      "Whether a model file is compressed.",
+      "Whether two HTTP requests use the same method."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a canary rollout?",
+    "options": [
+      "Replace all production instances at once with no monitoring.",
+      "Retrain the model with every request.",
+      "Gradually expose a new version to a limited portion of traffic before wider rollout.",
+      "Route every request to the development server."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "What is the primary idea behind a blue-green deployment?",
+    "options": [
+      "Run model training and inference in the same request.",
+      "Deploy only on devices with blue indicators.",
+      "Randomly choose a route for every request.",
+      "Maintain separate old and new environments and switch traffic between them."
+    ],
+    "correct": 3
+  },
+  {
+    "question": "What is the benefit of an LRU prediction cache?",
+    "options": [
+      "Reuse recent results and evict least-recently-used entries when capacity is reached.",
+      "Store every request permanently without limits.",
+      "Replace input validation.",
+      "Convert synchronous jobs into training jobs."
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Why should applications avoid loading untrusted `joblib` or pickle artifacts?",
+    "options": [
+      "They cannot store numeric model parameters.",
+      "Deserialization can execute malicious code.",
+      "They are always larger than XML files.",
+      "Flask cannot read binary files."
+    ],
+    "correct": 1
+  },
+  {
+    "question": "What is a common role of Nginx in front of a Flask WSGI server?",
+    "options": [
+      "Train the model in the background.",
+      "Replace model input validation.",
+      "Act as a reverse proxy and handle front-end HTTP responsibilities.",
+      "Perform PyTorch backpropagation."
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Why can multiple Waitress threads help serve inference requests?",
+    "options": [
+      "Threads guarantee linear speedup for every workload.",
+      "Threads eliminate the need for model synchronization.",
+      "Each thread automatically receives a different model architecture.",
+      "Requests can be handled concurrently, and numerical libraries may release Python's GIL during native computation."
+    ],
+    "correct": 3
+  }
+]

@@ -5,6 +5,7 @@ A master laboratory handbook, theoretical reference, MCQ preparation guide, and 
 Aligned with the official C-DAC teaching curriculum ([`ACC_HPC_ML_DL_OpenVino_Syllabus.pdf`](./ACC_HPC_ML_DL_OpenVino_Syllabus.pdf)), this repository includes:
 - **6 Core Practical Implementation Notebooks** following a uniform **8-Step Pedagogical Workflow** (plus framework fundamentals and tabular neural network starters in PyTorch & TensorFlow).
 - **2 Comprehensive 12-Module Learning & MCQ Preparation Notebooks** for **Intel OpenVINO™** and **Flask ML/DL Deployment**, each featuring `LEARN → UNDERSTAND → IMPLEMENT → ASSESS & REVISE` sections, interactive `ipywidgets` quizzes (`QuizEngine`), Top-15 exam trap cheat sheets, and a 30-question Final Mock Examination.
+- **100-Question MCQ Bank** covering Deep Learning, OpenVINO, and Flask, available as a quiz-ready JSON array (`question`, `options`, zero-based `correct` index) and readable Markdown ([JSON](./Question_Bank_DeepLearning_OpenVINO_Flask.json) · [Markdown](./Question_Bank_DeepLearning_OpenVINO_Flask.md)).
 - **Production Flask Inference Service ([`app.py`](./app.py))** with an Application Factory, SHA-256 artifact verification, embedded HTML interactive console (`/ui`), REST/async job endpoints across 5 Blueprints (18 routes), live PSI/KS drift checks, Prometheus `/metrics`, and Waitress/Gunicorn WSGI entrypoints.
 - **Modular 34-Model Training & Bundle Pipeline ([`model_training/`](./model_training/))** providing standalone scripts across 5 categories (`supervised`, `unsupervised`, `ensemble`, `pytorch_dl`, `tensorflow_dl`) that export native checkpoints, ONNX, OpenVINO IR (`.xml`/`.bin`), `metadata.json`, `examples.json`, `catalog.json`, and portable `_bundle.zip` archives served directly by `app.py`.
 - **Lecture Notes, Slide Decks & Historical Archives** inside [`Notes/`](./Notes/), [`OldPPTs/`](./OldPPTs/), and [`ACC-HPC2025/`](./ACC-HPC2025/).
@@ -54,6 +55,8 @@ ACC-HPC2026-AIML/
 ├── OpenVINO_Inference_Deployment.ipynb                          # End-to-end CIFAR-10 CNN OpenVINO IR, NNCF INT8 & AsyncInferQueue lab
 ├── OpenVINO_Learning_and_MCQ_Preparation.ipynb                  # 12-module OpenVINO curriculum + interactive QuizEngine + 30-Q mock exam
 ├── Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb    # 12-module Flask deployment curriculum + QuizEngine + 30-Q mock exam
+├── Question_Bank_DeepLearning_OpenVINO_Flask.md                 # 100 MCQs across deep learning, OpenVINO, and Flask
+├── Question_Bank_DeepLearning_OpenVINO_Flask.json               # 100 MCQs as question/options/correct-index JSON objects
 │
 ├── app.py                                                       # Production Flask ML/DL inference server (18 routes, /ui console, Waitress/Gunicorn)
 ├── model_training/                                              # Standardized 34-algorithm training, conversion & verification suite
@@ -114,6 +117,8 @@ Both self-contained study notebooks follow an identical **4-phase per-module str
 |:---|:---|:---|:---|
 | **[`OpenVINO_Learning_and_MCQ_Preparation.ipynb`](./OpenVINO_Learning_and_MCQ_Preparation.ipynb)** | Intel® OpenVINO™ Mastery & Exam Prep | **M1:** Training vs. Inference • **M2:** `ov.Core()` & Device Discovery • **M3:** Ingestion & IR (`.xml`/`.bin`, ONNX) • **M4:** Graph Optimizations & `Conv+BN+ReLU` Fusion • **M5:** `PartialShape` Dynamic Shapes & `NCHW`/`NHWC` Layouts • **M6:** `PrePostProcessor` • **M7:** Sync `InferRequest` & `AsyncInferQueue` • **M8:** `LATENCY`/`THROUGHPUT` Hints, Streams & Caching • **M9:** `AUTO`, `MULTI`, `HETERO` • **M10:** `nncf.quantize()` (`PERFORMANCE` vs. `MIXED`, INT8) • **M11:** Benchmarking, `benchmark_app` & Roofline • **M12:** `EdgeInferenceService`, SLA Gates & Fallback | Offline `./data/MNIST` + fast-trained `MNISTEdgeCNN` reference weights + interactive `QuizEngine` |
 | **[`Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb`](./Flask_ML_DL_Deployment_Learning_and_MCQ_Preparation.ipynb)** | Flask ML/DL Production Serving & Exam Prep | **M1:** Serialization (`Pipeline`, `joblib`, `torch.jit.script`, ONNX, `metadata.json`, RCE safety) • **M2:** Application Factory (`create_app`), `Blueprint`, `Config` & `g` • **M3:** Startup Singleton, Warmup & `torch.inference_mode()` • **M4:** REST Endpoints, `/healthz` vs. `/readyz`, HTTP `4xx`/`5xx` • **M5:** Tabular JSON Validation, `NaN`/bool Traps & NumPy Casting • **M6:** `multipart/form-data`, Decompression Bomb Guards & `send_file` PNG • **M7:** Dev Server Traps & `app.test_client()` • **M8:** Gunicorn (`--workers`, `--preload`) & Waitress • **M9:** Docker & Nginx Reverse Proxy • **M10:** GIL, `202 Accepted` Async Queues, Batching & Load Balancing • **M11:** `X-Request-ID`, Structured Logs & `/metrics` • **M12:** Drift (`PSI`, KS-test), Canary/Blue-Green Rollouts | Offline Breast Cancer `Pipeline` + `MNISTFlaskCNN` TorchScript reference artifacts + interactive `QuizEngine` |
+
+For additional practice across all three topics, see the [100-question MCQ bank in JSON](./Question_Bank_DeepLearning_OpenVINO_Flask.json) or [Markdown](./Question_Bank_DeepLearning_OpenVINO_Flask.md).
 
 ---
 
